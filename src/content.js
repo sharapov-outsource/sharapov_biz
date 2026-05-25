@@ -103,6 +103,13 @@ export const COPY = {
     photoRole: 'Senior web engineer · System architect',
     photoBadges: ['Backend', 'Infra', 'Lead'],
     photoSince: 'Shipping since 2003',
+    cookieConsent: {
+      title: 'A note about analytics',
+      body: 'This site uses Yandex Metrika to understand traffic and improve the content — that’s the only tracker here. No ads, no marketing pixels, no profiling. Your language preference (a strictly-necessary cookie) is stored regardless. You can change this choice anytime from the footer.',
+      accept: 'Accept analytics',
+      reject: 'Necessary only',
+      footerLink: 'Cookie settings',
+    },
   },
   ru: {
     nav: ['Обо мне', 'Услуги', 'Работы', 'Процесс', 'Контакты'],
@@ -208,6 +215,13 @@ export const COPY = {
     photoRole: 'старший веб-инженер · системный архитектор',
     photoBadges: ['Бэкенд', 'Инфра', 'Лид'],
     photoSince: 'В продакшене с 2003',
+    cookieConsent: {
+      title: 'Про аналитику',
+      body: 'Сайт использует Яндекс.Метрику, чтобы понимать трафик и улучшать контент — это единственный трекер здесь. Никакой рекламы, маркетинговых пикселей и профилирования. Выбор языка (строго необходимая cookie) сохраняется независимо от вашего решения. Изменить выбор можно в любой момент через ссылку в подвале.',
+      accept: 'Разрешить аналитику',
+      reject: 'Только необходимые',
+      footerLink: 'Настройки cookie',
+    },
   },
 };
 

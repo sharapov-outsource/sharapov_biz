@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
 import { COPY, SOCIAL } from './content.js';
+import { CookieConsentProvider, useConsent } from './cookieConsent.jsx';
+import CookieBanner from './CookieBanner.jsx';
+import YandexMetrika from './YandexMetrika.jsx';
 
 const LANG_KEY = 'sharapov.biz:lang';
 
@@ -11,7 +14,25 @@ function renderBody(text) {
   });
 }
 
+function CookieSettingsLink({ label }) {
+  const { openBanner } = useConsent();
+  return (
+    <button type="button" className="cookie-settings-link" onClick={openBanner}>
+      {label}
+    </button>
+  );
+}
+
 export default function App() {
+  return (
+    <CookieConsentProvider>
+      <SiteContent />
+      <YandexMetrika />
+    </CookieConsentProvider>
+  );
+}
+
+function SiteContent() {
   const [lang, setLang] = useState(() => {
     if (typeof window === 'undefined') return 'en';
     const q = new URLSearchParams(window.location.search).get('lang');
@@ -221,13 +242,19 @@ export default function App() {
       </section>
 
       <footer className="container footer">
-        <div>{t.footerLeft}</div>
+        <div>
+          {t.footerLeft}
+          {' · '}
+          <CookieSettingsLink label={t.cookieConsent.footerLink} />
+        </div>
         <div className="links">
           {SOCIAL.map((s, i) => (
             <a key={i} href={s.href} target="_blank" rel="noreferrer noopener">{s.k}</a>
           ))}
         </div>
       </footer>
+
+      <CookieBanner t={t.cookieConsent} />
     </>
   );
 }
