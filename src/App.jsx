@@ -91,7 +91,7 @@ function SiteContent() {
           <p className="clients-eyebrow">{t.clientsEyebrow}</p>
           <div className="client-grid">
             {t.clients.map((c, i) => (
-              <a className="client" key={i} href={c.href} target="_blank" rel="noreferrer noopener">
+              <a className="client" key={i} href={c.href} target="_blank">
                 <div className="client-name">{c.name}</div>
                 <div className="client-meta">{c.meta}</div>
               </a>
@@ -178,7 +178,7 @@ function SiteContent() {
           <div className="work-grid">
             {t.work.map((w, i) => {
               const Tag = w.href ? 'a' : 'div';
-              const linkProps = w.href ? { href: w.href, target: '_blank', rel: 'noreferrer noopener' } : {};
+              const linkProps = w.href ? { href: w.href, target: '_blank' } : {};
               return (
                 <Tag className="work" key={i} {...linkProps}>
                   <div className="work-img" style={{ backgroundImage: `url(${w.img})` }} />
@@ -232,7 +232,7 @@ function SiteContent() {
                 <span>{t.contactPrimary}</span><span className="arr">→</span>
               </a>
               {SOCIAL.slice(1).map((s, i) => (
-                <a key={i} className="btn-on-dark ghost" href={s.href} target="_blank" rel="noreferrer noopener">
+                <a key={i} className="btn-on-dark ghost" href={s.href} target="_blank">
                   <span>{s.k} · {s.v}</span><span className="arr">→</span>
                 </a>
               ))}
@@ -245,7 +245,7 @@ function SiteContent() {
         <p className="tools-eyebrow">{t.toolsEyebrow}</p>
         <div className="tools-grid">
           {t.tools.map((tool, i) => (
-            <a className="tool" key={i} href={tool.href} target="_blank" rel="noreferrer noopener">
+            <a className="tool" key={i} href={tool.href} target="_blank">
               <div className="tool-body">
                 <div className="tool-head">
                   <span className="tool-name">{tool.name}</span>
@@ -267,7 +267,7 @@ function SiteContent() {
         </div>
         <div className="links">
           {SOCIAL.map((s, i) => (
-            <a key={i} href={s.href} target="_blank" rel="noreferrer noopener">{s.k}</a>
+            <a key={i} href={s.href} target="_blank">{s.k}</a>
           ))}
         </div>
       </footer>
