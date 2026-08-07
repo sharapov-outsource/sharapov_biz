@@ -103,7 +103,7 @@ export const COPY = {
     toolsEyebrow: 'Free tools I run',
     tools: [
       { name: 'MyIP', desc: 'Your IP address and everything technical behind it — network, routing, geo. Works as a page or as an API.', host: 'myip.sharapov.biz', href: 'https://myip.sharapov.biz' },
-      { name: 'SSL Test', desc: 'Deep TLS analysis of any public server: protocols, cipher suites, certificate chain, weaknesses — and a letter grade.', host: 'ssltest.sharapov.biz', href: 'https://ssltest.sharapov.biz' },
+      { name: 'MySSL', desc: 'Deep TLS analysis of any public server: protocols, cipher suites, certificate chain, weaknesses — and a letter grade.', host: 'myssl.sharapov.biz', href: 'https://myssl.sharapov.biz' },
     ],
     footerLeft: '© 2026 Alexander Sharapov · Senior web engineer & system architect',
     photoName: 'Alexander Sharapov',
@@ -222,7 +222,7 @@ export const COPY = {
     toolsEyebrow: 'Мои открытые инструменты',
     tools: [
       { name: 'MyIP', desc: 'Ваш IP-адрес и всё техническое, что за ним стоит — сеть, маршрутизация, геолокация. Работает как страница и как API.', host: 'myip.sharapov.biz', href: 'https://myip.sharapov.biz' },
-      { name: 'SSL Test', desc: 'Глубокий разбор TLS любого публичного сервера: протоколы, шифронаборы, цепочка сертификатов, слабые места — и итоговая оценка.', host: 'ssltest.sharapov.biz', href: 'https://ssltest.sharapov.biz' },
+      { name: 'MySSL', desc: 'Глубокий разбор TLS любого публичного сервера: протоколы, шифронаборы, цепочка сертификатов, слабые места — и итоговая оценка.', host: 'myssl.sharapov.biz', href: 'https://myssl.sharapov.biz' },
     ],
     footerLeft: '© 2026 Александр Шарапов · старший веб-инженер и системный архитектор',
     photoName: 'Александр Шарапов',
