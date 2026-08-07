@@ -100,6 +100,11 @@ export const COPY = {
     contactTitle_2: 'a senior pair of hands?',
     contactSub: 'I work async — email, LinkedIn or Upwork/Golance message. Reply within one working day. If it’s not a fit, I’ll tell you and point you somewhere better.',
     contactPrimary: 'alexander@sharapov.biz',
+    toolsEyebrow: 'Free tools I run',
+    tools: [
+      { name: 'MyIP', desc: 'Your IP address and everything technical behind it — network, routing, geo. Works as a page or as an API.', host: 'myip.sharapov.biz', href: 'https://myip.sharapov.biz' },
+      { name: 'SSL Test', desc: 'Deep TLS analysis of any public server: protocols, cipher suites, certificate chain, weaknesses — and a letter grade.', host: 'ssltest.sharapov.biz', href: 'https://ssltest.sharapov.biz' },
+    ],
     footerLeft: '© 2026 Alexander Sharapov · Senior web engineer & system architect',
     photoName: 'Alexander Sharapov',
     photoRole: 'Senior web engineer · System architect',
@@ -214,6 +219,11 @@ export const COPY = {
     contactTitle_2: 'которой нужен старший инженер?',
     contactSub: 'Работаю асинхронно — почта, LinkedIn или сообщение на Upwork/Golance. Отвечаю в течение рабочего дня. Если не подойду — скажу прямо и подскажу, к кому обратиться.',
     contactPrimary: 'alexander@sharapov.biz',
+    toolsEyebrow: 'Мои открытые инструменты',
+    tools: [
+      { name: 'MyIP', desc: 'Ваш IP-адрес и всё техническое, что за ним стоит — сеть, маршрутизация, геолокация. Работает как страница и как API.', host: 'myip.sharapov.biz', href: 'https://myip.sharapov.biz' },
+      { name: 'SSL Test', desc: 'Глубокий разбор TLS любого публичного сервера: протоколы, шифронаборы, цепочка сертификатов, слабые места — и итоговая оценка.', host: 'ssltest.sharapov.biz', href: 'https://ssltest.sharapov.biz' },
+    ],
     footerLeft: '© 2026 Александр Шарапов · старший веб-инженер и системный архитектор',
     photoName: 'Александр Шарапов',
     photoRole: 'старший веб-инженер · системный архитектор',

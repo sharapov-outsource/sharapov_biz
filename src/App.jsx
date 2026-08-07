@@ -241,6 +241,24 @@ function SiteContent() {
         </div>
       </section>
 
+      <section className="container tools">
+        <p className="tools-eyebrow">{t.toolsEyebrow}</p>
+        <div className="tools-grid">
+          {t.tools.map((tool, i) => (
+            <a className="tool" key={i} href={tool.href} target="_blank" rel="noreferrer noopener">
+              <div className="tool-body">
+                <div className="tool-head">
+                  <span className="tool-name">{tool.name}</span>
+                  <span className="tool-host">{tool.host}</span>
+                </div>
+                <p className="tool-desc">{tool.desc}</p>
+              </div>
+              <span className="tool-arr">→</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
       <footer className="container footer">
         <div>
           {t.footerLeft}
