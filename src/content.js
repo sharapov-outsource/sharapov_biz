@@ -104,6 +104,9 @@ export const COPY = {
     tools: [
       { name: 'MyIP', desc: 'Your IP address and everything technical behind it — network, routing, geo. Works as a page or as an API.', host: 'myip.sharapov.biz', href: 'https://myip.sharapov.biz' },
       { name: 'MySSL', desc: 'Deep TLS analysis of any public server: protocols, cipher suites, certificate chain, weaknesses — and a letter grade.', host: 'myssl.sharapov.biz', href: 'https://myssl.sharapov.biz' },
+      { name: 'MyDNS', desc: 'Delegation, SOA consistency, records and propagation for any domain — with the DNSSEC chain verified signature by signature rather than taken from a resolver’s word.', host: 'mydns.sharapov.biz', href: 'https://mydns.sharapov.biz' },
+      { name: 'MyMX', desc: 'Mail set up end to end: SPF expanded through every include and counted against the lookup limit, DKIM, DMARC, MTA-STS, DANE — and whether the servers actually answer.', host: 'mymx.sharapov.biz', href: 'https://mymx.sharapov.biz' },
+      { name: 'MyHeaders', desc: 'Security headers, the redirect chain from all four entry points, and the content security policy taken apart directive by directive.', host: 'myheaders.sharapov.biz', href: 'https://myheaders.sharapov.biz' },
     ],
     footerLeft: '© 2026 Alexander Sharapov · Senior web engineer & system architect',
     photoName: 'Alexander Sharapov',
@@ -223,6 +226,9 @@ export const COPY = {
     tools: [
       { name: 'MyIP', desc: 'Ваш IP-адрес и всё техническое, что за ним стоит — сеть, маршрутизация, геолокация. Работает как страница и как API.', host: 'myip.sharapov.biz', href: 'https://myip.sharapov.biz' },
       { name: 'MySSL', desc: 'Глубокий разбор TLS любого публичного сервера: протоколы, шифронаборы, цепочка сертификатов, слабые места — и итоговая оценка.', host: 'myssl.sharapov.biz', href: 'https://myssl.sharapov.biz' },
+      { name: 'MyDNS', desc: 'Делегирование, согласованность SOA, записи и распространение для любого домена — цепочка DNSSEC проверяется по подписям, а не берётся со слов резолвера.', host: 'mydns.sharapov.biz', href: 'https://mydns.sharapov.biz' },
+      { name: 'MyMX', desc: 'Почта целиком: SPF, раскрытый через все include и посчитанный против лимита обращений, DKIM, DMARC, MTA-STS, DANE — и отвечают ли серверы на самом деле.', host: 'mymx.sharapov.biz', href: 'https://mymx.sharapov.biz' },
+      { name: 'MyHeaders', desc: 'Заголовки безопасности, цепочка перенаправлений со всех четырёх входов и политика безопасности контента, разобранная директива за директивой.', host: 'myheaders.sharapov.biz', href: 'https://myheaders.sharapov.biz' },
     ],
     footerLeft: '© 2026 Александр Шарапов · старший веб-инженер и системный архитектор',
     photoName: 'Александр Шарапов',
