@@ -1,10 +1,54 @@
 import { useEffect, useState } from 'react';
-import { COPY, SOCIAL } from './content.js';
+import { COPY, LANG_PATH, META, SOCIAL } from './content.js';
 import { CookieConsentProvider, useConsent } from './cookieConsent.jsx';
 import CookieBanner from './CookieBanner.jsx';
 import YandexMetrika from './YandexMetrika.jsx';
 
 const LANG_KEY = 'sharapov.biz:lang';
+
+// '/' serves the English build, '/ru/' the Russian one — both are real
+// prerendered documents, so an explicit path outranks any stored preference.
+function langFromPath(pathname) {
+  return /^\/ru\/?$/.test(pathname) ? 'ru' : null;
+}
+
+// Storage can be unavailable (private mode, blocked cookies). Losing the
+// preference is fine; tearing the page down over it is not — this now runs in
+// an effect, on top of already-visible prerendered markup.
+function readStoredLang() {
+  try {
+    const stored = localStorage.getItem(LANG_KEY);
+    return stored === 'en' || stored === 'ru' ? stored : null;
+  } catch {
+    return null;
+  }
+}
+
+function storeLang(lang) {
+  try {
+    localStorage.setItem(LANG_KEY, lang);
+  } catch {
+    /* preference just won't persist */
+  }
+}
+
+function preferredLang() {
+  if (typeof window === 'undefined') return 'en';
+  const fromPath = langFromPath(window.location.pathname);
+  if (fromPath) return fromPath;
+  const q = new URLSearchParams(window.location.search).get('lang');
+  if (q === 'en' || q === 'ru') return q;
+  return readStoredLang() ?? (navigator.language?.startsWith('ru') ? 'ru' : 'en');
+}
+
+// Park the address bar on the canonical path for the active language and drop
+// the legacy ?lang= param, so URL and rendered content can't disagree.
+function syncUrl(lang) {
+  const params = new URLSearchParams(window.location.search);
+  params.delete('lang');
+  const qs = params.toString();
+  window.history.replaceState(null, '', LANG_PATH[lang] + (qs ? `?${qs}` : '') + window.location.hash);
+}
 
 function renderBody(text) {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
@@ -23,28 +67,29 @@ function CookieSettingsLink({ label }) {
   );
 }
 
-export default function App() {
+export default function App({ initialLang = 'en' }) {
   return (
     <CookieConsentProvider>
-      <SiteContent />
+      <SiteContent initialLang={initialLang} />
       <YandexMetrika />
     </CookieConsentProvider>
   );
 }
 
-function SiteContent() {
-  const [lang, setLang] = useState(() => {
-    if (typeof window === 'undefined') return 'en';
-    const q = new URLSearchParams(window.location.search).get('lang');
-    if (q === 'en' || q === 'ru') return q;
-    const stored = localStorage.getItem(LANG_KEY);
-    if (stored === 'en' || stored === 'ru') return stored;
-    return navigator.language?.startsWith('ru') ? 'ru' : 'en';
-  });
+function SiteContent({ initialLang }) {
+  // Start on the language this document was prerendered in so hydration
+  // matches the served HTML, then settle on the visitor's own preference.
+  const [lang, setLang] = useState(initialLang);
+
+  useEffect(() => {
+    setLang(preferredLang());
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    localStorage.setItem(LANG_KEY, lang);
+    document.title = META[lang].title;
+    storeLang(lang);
+    syncUrl(lang);
   }, [lang]);
 
   const t = COPY[lang];

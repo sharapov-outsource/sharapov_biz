@@ -252,3 +252,26 @@ export const SOCIAL = [
   { k: 'GoLance',  v: 'alexander.sharapov',     href: 'https://golance.com/freelancer/alexander.sharapov' },
   { k: 'GitHub',   v: 'sharapov-outsource',     href: 'https://github.com/sharapov-outsource' },
 ];
+
+export const SITE_URL = 'https://sharapov.biz';
+
+// Each language is prerendered to its own URL, so head metadata has to exist
+// per language too: '/' is English, '/ru/' is Russian.
+export const LANG_PATH = { en: '/', ru: '/ru/' };
+
+export const META = {
+  en: {
+    locale: 'en_US',
+    title: 'Alexander Sharapov — Senior web engineer & system architect',
+    description: 'Alexander Sharapov — Senior web engineer & system architect. 20+ years building reliable, scalable backends and infrastructure for SaaS, e-commerce and B2B.',
+    ogTitle: 'Alexander Sharapov — Senior web engineer & system architect',
+    ogDescription: '20+ years building reliable, scalable backends and infrastructure for SaaS, e-commerce and B2B.',
+  },
+  ru: {
+    locale: 'ru_RU',
+    title: 'Александр Шарапов — старший веб-инженер и системный архитектор',
+    description: 'Александр Шарапов — старший веб-инженер и системный архитектор. Больше двадцати лет делаю надёжные бэкенды и инфраструктуру для SaaS, e-commerce и B2B.',
+    ogTitle: 'Александр Шарапов — старший веб-инженер и системный архитектор',
+    ogDescription: 'Больше двадцати лет делаю надёжные бэкенды и инфраструктуру для SaaS, e-commerce и B2B-платформ.',
+  },
+};
