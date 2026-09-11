@@ -1,6 +1,13 @@
 export const COPY = {
   en: {
-    nav: ['About', 'Services', 'Work', 'Process', 'Contact'],
+    nav: [
+      { label: 'About',    href: '#about' },
+      { label: 'Services', href: '#services' },
+      { label: 'Work',     href: '#work' },
+      { label: 'Process',  href: '#process' },
+      { label: 'Contact',  href: '#contact' },
+      { label: 'IT Academy', href: 'https://academy.sharapov.biz', external: true },
+    ],
     available: 'Available · April 2026',
     headline_1: 'Senior web engineering.',
     headline_accent: 'No buzzwords. Less talk, more shipped.',
@@ -122,7 +129,14 @@ export const COPY = {
     },
   },
   ru: {
-    nav: ['Обо мне', 'Услуги', 'Работы', 'Процесс', 'Контакты'],
+    nav: [
+      { label: 'Обо мне',  href: '#about' },
+      { label: 'Услуги',   href: '#services' },
+      { label: 'Работы',   href: '#work' },
+      { label: 'Процесс',  href: '#process' },
+      { label: 'Контакты', href: '#contact' },
+      { label: 'Академия АйТи', href: 'https://academy.sharapov.biz', external: true },
+    ],
     available: 'Открыт к проектам · апрель 2026',
     headline_1: 'Веб-инженерия по-взрослому.',
     headline_accent: 'Без воды. Меньше слов — больше дела.',

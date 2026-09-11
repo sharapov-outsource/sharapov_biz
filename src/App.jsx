@@ -93,14 +93,17 @@ function SiteContent({ initialLang }) {
   }, [lang]);
 
   const t = COPY[lang];
-  const navIds = ['#about', '#services', '#work', '#process', '#contact'];
 
   return (
     <>
       <div className="container topbar">
         <a className="brand-mark" href="#top"><span className="brand-dot" />sharapov.biz</a>
         <nav className="nav">
-          {t.nav.map((n, i) => <a href={navIds[i]} key={i}>{n}</a>)}
+          {t.nav.map((item, i) => (
+            <a href={item.href} key={i} {...(item.external ? { target: '_blank' } : {})}>
+              {item.label}
+            </a>
+          ))}
         </nav>
         <div className="right">
           <button className="lang-btn" onClick={() => setLang(lang === 'en' ? 'ru' : 'en')}>
