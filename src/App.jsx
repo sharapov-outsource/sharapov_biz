@@ -93,6 +93,11 @@ function SiteContent({ initialLang }) {
   }, [lang]);
 
   const t = COPY[lang];
+  // Ниже 980px .nav скрыта целиком, а вместе с ней и ссылки наружу: якоря на мобильном
+  // заменяет прокрутка, внешний адрес взять негде. Поэтому внешние пункты дублируются
+  // строкой под шапкой — рядом с языком и CTA им места нет, замерено: на 360px
+  // третья кнопка в ряду ломает вёрстку, а название сайта переносится на две строки.
+  const externalNav = t.nav.filter((item) => item.external);
 
   return (
     <>
@@ -111,6 +116,11 @@ function SiteContent({ initialLang }) {
           </button>
           <a className="topbar-cta" href="#contact">{lang === 'en' ? 'Write me' : 'Написать'}</a>
         </div>
+        {externalNav.map((item, i) => (
+          <a className="topbar-external" href={item.href} key={i} target="_blank">
+            <span>{item.label}</span><span className="arr">→</span>
+          </a>
+        ))}
       </div>
 
       <section className="container hero" id="top">

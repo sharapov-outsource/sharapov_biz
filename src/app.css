@@ -69,7 +69,7 @@ a { color: inherit; text-decoration: none; }
 .container { width: var(--container-w); margin: 0 auto; }
 
 /* Topbar */
-.topbar { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 22px 0; }
 .brand-mark { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; font-size: 18px; color: var(--ink); }
 .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 3px rgba(58, 58, 166, 0.18); }
 .nav { display: flex; gap: 26px; }
@@ -80,6 +80,8 @@ a { color: inherit; text-decoration: none; }
 .lang-btn:hover { border-color: var(--ink); }
 .topbar-cta { background: var(--ink); color: var(--bg); border: 1px solid var(--ink); border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all var(--t-fast); }
 .topbar-cta:hover { background: var(--brand); border-color: var(--brand); }
+/* Дубль внешней ссылки для мобильных: на десктопе она уже есть в .nav. */
+.topbar-external { display: none; }
 
 /* Hero */
 .hero { padding: 70px 0 90px; }
@@ -206,6 +208,25 @@ h2.section-title { font-family: var(--font-display); font-size: var(--fs-h2); le
 
 @media (max-width: 980px) {
   .nav { display: none; }
+  /* Отдельной строкой под шапкой: рядом с языком и CTA ссылка не помещается —
+     на 360px ряд переливается за экран, а название сайта ломается на две строки. */
+  .topbar-external {
+    display: flex;
+    flex: 1 0 100%;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 11px 16px;
+    background: var(--card);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    transition: border-color var(--t-fast), color var(--t-fast);
+  }
+  .topbar-external .arr { margin-left: auto; color: var(--ink-faint); }
+  .topbar-external:hover { border-color: var(--ink); }
   .services, .work-grid, .process { grid-template-columns: 1fr 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .client-grid { grid-template-columns: repeat(3, 1fr); }
