@@ -1,41 +1,175 @@
-name: Deploy to GitHub Pages
+name: Build and deploy
+
+# Деплой устроен так же, как у сайта академии: пуш в master собирает образ, кладёт его
+# в GHCR и по SSH перезапускает контейнер на сервере. Ключи — в окружении Prod:
+# переменные DEPLOY_HOST, DEPLOY_PORT, DEPLOY_USER и секреты DEPLOY_SSH_KEY,
+# GHCR_USERNAME, GHCR_TOKEN.
+#
+# Отличия от академии — от того, что сайт статический:
+#   - базы и миграций нет, файла окружения на сервере тоже: образ самодостаточен;
+#   - внутри образа nginx, он слушает 80 и публикуется на 127.0.0.1:3031,
+#     наружу его отдаёт nginx сервера (deploy/nginx/sharapov-biz.conf);
+#   - живость проверяется по /healthz, который отдаёт тот же nginx контейнера.
+# Если новая версия не ответила, возвращается прежний образ.
+# Pull request только проверяется: без образа и деплоя. Подробности — docs/DEPLOY.md.
 
 on:
   push:
     branches: [master, main]
+  pull_request:
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: sharapov-biz-${{ github.ref }}
+  # прерывать можно только проверки pull request; деплой, прерванный посередине, оставил бы сайт лежать
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+  SITE_URL: ${{ vars.SITE_URL || 'https://sharapov.biz' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: npm
+
       - run: npm ci
-      - run: npm run build
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+
+      - name: Сборка сайта
+        run: npm run build
+
+      - name: Обе языковые версии на месте
+        # пререндер молчит, если упал только он: без этой проверки в образ уехал бы
+        # пустой index.html, и сайт открылся бы белым экраном
+        run: |
+          test -s dist/index.html || (echo "::error::нет dist/index.html"; exit 1)
+          test -s dist/ru/index.html || (echo "::error::нет dist/ru/index.html"; exit 1)
+          grep -q "Alexander Sharapov" dist/index.html || (echo "::error::в dist/index.html нет текста — пререндер не отработал"; exit 1)
+          grep -q "Александр Шарапов" dist/ru/index.html || (echo "::error::в dist/ru/index.html нет текста — пререндер не отработал"; exit 1)
+
+  build-and-push:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
         with:
-          path: dist
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Образ сайта
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
   deploy:
-    needs: build
+    needs: build-and-push
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    environment: Prod
+    env:
+      CONTAINER: sharapov-biz
+      PORT: 3031
+      TAG: ${{ github.sha }}
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Validate deploy config
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST || vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER || vars.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY || vars.DEPLOY_SSH_KEY }}
+          GHCR_USERNAME: ${{ secrets.GHCR_USERNAME || vars.GHCR_USERNAME }}
+          GHCR_TOKEN: ${{ secrets.GHCR_TOKEN || vars.GHCR_TOKEN }}
+        run: |
+          test -n "$DEPLOY_HOST" || (echo "DEPLOY_HOST is empty"; exit 1)
+          test -n "$DEPLOY_USER" || (echo "DEPLOY_USER is empty"; exit 1)
+          test -n "$DEPLOY_SSH_KEY" || (echo "DEPLOY_SSH_KEY is empty"; exit 1)
+          test -n "$GHCR_USERNAME" || (echo "GHCR_USERNAME is empty"; exit 1)
+          test -n "$GHCR_TOKEN" || (echo "GHCR_TOKEN is empty"; exit 1)
+
+      - name: Deploy to server
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          GHCR_USERNAME: ${{ secrets.GHCR_USERNAME || vars.GHCR_USERNAME }}
+          GHCR_TOKEN: ${{ secrets.GHCR_TOKEN || vars.GHCR_TOKEN }}
+        with:
+          host: ${{ secrets.DEPLOY_HOST || vars.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER || vars.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY || vars.DEPLOY_SSH_KEY }}
+          port: ${{ secrets.DEPLOY_PORT || vars.DEPLOY_PORT || 22 }}
+          script_stop: true
+          envs: CONTAINER,PORT,TAG,IMAGE,GHCR_USERNAME,GHCR_TOKEN
+          script: |
+            set -e
+
+            # токен через stdin, а не аргументом: так он не виден в списке процессов сервера
+            printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USERNAME" --password-stdin >/dev/null
+            docker pull -q "$IMAGE:$TAG"
+
+            PREV_IMAGE="$(docker inspect -f '{{.Config.Image}}' "$CONTAINER" 2>/dev/null || true)"
+            docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
+
+            start() {
+              docker run -d \
+                --name "$CONTAINER" \
+                --restart unless-stopped \
+                -p "127.0.0.1:$PORT:80" \
+                "$1" >/dev/null
+            }
+            healthy() {
+              for _ in $(seq 1 20); do
+                if curl -fsS "http://127.0.0.1:$PORT/healthz" >/dev/null 2>&1 \
+                  || wget -qO- "http://127.0.0.1:$PORT/healthz" >/dev/null 2>&1; then
+                  return 0
+                fi
+                sleep 2
+              done
+              return 1
+            }
+
+            start "$IMAGE:$TAG"
+            if healthy; then
+              echo "$CONTAINER is running:"
+              docker ps --filter "name=^${CONTAINER}$" --format "table {{.Names}}\t{{.Status}}\t{{.Image}}"
+              exit 0
+            fi
+
+            echo "$CONTAINER не ответил на /healthz. Last logs:"
+            docker logs --tail 200 "$CONTAINER" || true
+            docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
+            if [ -n "$PREV_IMAGE" ]; then
+              echo "Возвращаю прежнюю версию: $PREV_IMAGE"
+              if start "$PREV_IMAGE" && healthy; then
+                echo "прежняя версия снова работает"
+              else
+                echo "прежняя версия тоже не поднялась"
+              fi
+            fi
+            exit 1
+
+      - name: Сайт открывается по адресу
+        # не роняет деплой: пока nginx, DNS и сертификат не настроены, контейнер уже работает, а адрес — нет
+        continue-on-error: true
+        run: |
+          for i in $(seq 1 10); do curl -fsS "$SITE_URL/healthz" >/dev/null && exit 0; sleep 3; done
+          echo "::warning::$SITE_URL/healthz не отвечает — проверьте nginx, DNS и сертификат (docs/DEPLOY.md)"
+          exit 1
