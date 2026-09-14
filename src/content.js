@@ -30,7 +30,7 @@ export const COPY = {
       { name: 'Pure Bulk', meta: 'E-Commerce', href: 'http://purebulk.com' },
     ],
     aboutEyebrow: '01 · About',
-    aboutTitle: 'A senior pair of hands. Twenty years in.',
+    aboutTitle: '20+ years in production.',
     aboutBody: [
       "I'm Alex. If your team needs a senior engineer who can own the system end-to-end — from data model to deploy — you're in the right place.",
       "Since 2003 I've shipped backends, infrastructure and full products — from startups to mature platforms. Experience across **e-commerce, fintech, telecom, B2B SaaS and live streaming**. I work directly with CTOs, Heads of Engineering and founders.",
@@ -140,7 +140,7 @@ export const COPY = {
     available: 'Открыт к проектам · апрель 2026',
     headline_1: 'Веб-инженерия по-взрослому.',
     headline_accent: 'Без воды. Меньше слов — больше дела.',
-    lead: 'Больше двадцати лет делаю надёжные бэкенды и инфраструктуру для SaaS, e-commerce и B2B-платформ. Работаю напрямую с CTO и фаундерами — без аккаунт-менеджеров посередине.',
+    lead: 'Больше двадцати лет делаю надёжные бэкенды и инфраструктуру для SaaS, e-commerce и B2B-платформ. Работаю напрямую с CTO и фаундерами — без аккаунт-менеджеров.',
     cta_primary: 'Написать →',
     cta_ghost: 'Посмотреть работы',
     stats: [
@@ -159,7 +159,7 @@ export const COPY = {
       { name: 'Pure Bulk', meta: 'E-Commerce', href: 'http://purebulk.com' },
     ],
     aboutEyebrow: '01 · Обо мне',
-    aboutTitle: 'Двадцать лет в продакшене. Без украшений.',
+    aboutTitle: 'Больше двадцати лет в продакшене.',
     aboutBody: [
       'Привет, я Александр. Если команде нужен старший инженер, который возьмёт систему целиком — от модели данных до деплоя — вам сюда.',
       'С 2003 года делаю бэкенды, инфраструктуру и продукты целиком — от стартапов до зрелых платформ. Опыт в **e-commerce, fintech, телекоме, B2B SaaS и видеостриминге**. Общаюсь напрямую с CTO, руководителями разработки и фаундерами.',
@@ -198,7 +198,7 @@ export const COPY = {
     ],
     compareEyebrow: '03 · С Александром vs. без',
     compareTitle: 'Что меняется, когда система — в руках старшего инженера.',
-    compareLead: 'Никакой магии. Просто двадцать лет опыта — на этих граблях я уже стоял.',
+    compareLead: 'Просто двадцать лет опыта — на этих граблях я уже стоял.',
     compareCols: ['Вопрос', 'Без меня', 'Со мной'],
     compareRows: [
       ['Архитектурные решения', 'Принимает тот, кто громче на стендапе. Каждые полгода всё переписывают заново.', 'Принято один раз, причины задокументированы. Держит нагрузку.'],
