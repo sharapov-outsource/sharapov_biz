@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { COPY, LANG_PATH, META, SOCIAL } from './content.js';
+import { COPY, LANG_PATH, SOCIAL } from './content.js';
+import { getPageMetadata } from './metadata.js';
 import { CookieConsentProvider, useConsent } from './cookieConsent.jsx';
 import CookieBanner from './CookieBanner.jsx';
 import YandexMetrika from './YandexMetrika.jsx';
@@ -50,6 +51,24 @@ function syncUrl(lang) {
   window.history.replaceState(null, '', LANG_PATH[lang] + (qs ? `?${qs}` : '') + window.location.hash);
 }
 
+function syncMetadata(lang) {
+  const { title, attributes, jsonLd } = getPageMetadata(lang);
+  document.documentElement.lang = lang;
+  document.title = title;
+  for (const [matcher, attr, value] of attributes) {
+    document.head.querySelector(`[${matcher}]`)?.setAttribute(attr, value);
+  }
+
+  // Vite dev serves the template without the prerendered JSON-LD script.
+  let script = document.head.querySelector('script[type="application/ld+json"]');
+  if (!script) {
+    script = document.createElement('script');
+    script.type = 'application/ld+json';
+    document.head.appendChild(script);
+  }
+  script.textContent = jsonLd;
+}
+
 function renderBody(text) {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
   return parts.map((p, i) => {
@@ -86,8 +105,7 @@ function SiteContent({ initialLang }) {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-    document.title = META[lang].title;
+    syncMetadata(lang);
     storeLang(lang);
     syncUrl(lang);
   }, [lang]);

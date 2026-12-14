@@ -89,6 +89,10 @@ a { color: inherit; text-decoration: none; }
 .eyebrow .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18); }
 .display { font-family: var(--font-display); font-size: var(--fs-display); line-height: 1.02; letter-spacing: -0.025em; font-weight: 700; margin: 0; color: var(--ink); max-width: 14ch; }
 .display .accent { color: var(--brand); }
+/* Keep the two hyphenated Russian words on separate, unbroken lines. */
+@media (max-width: 400px) {
+  .display:lang(ru) { font-size: max(2rem, 11vw); line-height: 1.06; }
+}
 .lead { margin: 24px 0 0; max-width: 620px; font-size: var(--fs-lead); line-height: 1.5; color: var(--ink-soft); }
 .cta-row { margin-top: 36px; display: flex; gap: 10px; flex-wrap: wrap; }
 .btn { font-family: var(--font-body); font-weight: 500; font-size: 14.5px; cursor: pointer; transition: all var(--t-fast); display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 12px 18px; }
@@ -492,4 +496,23 @@ h2.section-title { font-family: var(--font-display); font-size: var(--fs-h2); le
    потому что колонки ему задаёт медиазапрос 720px — правило обязано идти после него. */
 @media (max-width: 380px) {
   .cookie-banner-actions { grid-template-columns: 1fr; }
+}
+
+/* On short landscape screens, leave the courses link and language switch
+   reachable. Only the text scrolls if space is tight or text is enlarged. */
+@media (orientation: landscape) and (max-height: 400px) {
+  .cookie-banner { padding: 6px 8px; }
+  .cookie-banner-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 10px 14px;
+  }
+  .cookie-banner-text {
+    max-height: max(6rem, 100vh - 156px);
+    max-height: max(6rem, 100dvh - 156px);
+    overflow-y: auto;
+  }
+  .cookie-banner-title { margin-bottom: 3px; }
+  .cookie-banner-body { font-size: 13px; line-height: 1.35; }
+  .cookie-banner-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
 }
