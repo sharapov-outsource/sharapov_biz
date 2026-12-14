@@ -96,10 +96,11 @@ a { color: inherit; text-decoration: none; }
 .lead { margin: 24px 0 0; max-width: 620px; font-size: var(--fs-lead); line-height: 1.5; color: var(--ink-soft); }
 .cta-row { margin-top: 36px; display: flex; gap: 10px; flex-wrap: wrap; }
 /* Leave room for the consent banner without moving the buttons when it appears. */
-@media (min-width: 900px) and (max-height: 1040px) {
+@media (min-width: 900px) and (max-height: 1040px),
+       (min-width: 600px) and (max-height: 900px) {
   .hero { padding-top: clamp(16px, 15vh - 75px, 70px); }
   .eyebrow { margin-bottom: min(2.4vh, 24px); }
-  .display { max-width: 16em; font-size: clamp(2.75rem, 8vh, var(--fs-display)); }
+  .display { max-width: 16em; font-size: clamp(2.5rem, min(6vw, 8vh), 5.5rem); }
   .lead { max-width: 760px; margin-top: min(2.4vh, 24px); }
   .cta-row { margin-top: min(3vh, 36px); }
 }
@@ -137,7 +138,7 @@ h2.section-title { font-family: var(--font-display); font-size: var(--fs-h2); le
 .about-photo .role { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(249, 244, 234, 0.6); margin-top: 4px; position: relative; }
 .about-photo .badges { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 24px; }
 .about-photo .b { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(249, 244, 234, 0.3); color: rgba(249, 244, 234, 0.85); }
-.about-photo .since { position: absolute; bottom: 28px; right: 28px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: rgba(249, 244, 234, 0.6); text-transform: uppercase; }
+.about-photo .since { position: relative; align-self: flex-end; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: rgba(249, 244, 234, 0.6); text-transform: uppercase; }
 .about-body { font-size: 17px; line-height: 1.7; color: var(--ink-soft); }
 .about-body p { margin: 0 0 18px; }
 .about-body strong { color: var(--ink); font-weight: 600; }
@@ -220,19 +221,18 @@ h2.section-title { font-family: var(--font-display); font-size: var(--fs-h2); le
 
 @media (max-width: 980px) {
   .nav { display: none; }
-  /* Отдельной строкой под шапкой: рядом с языком и CTA ссылка не помещается —
-     на 360px ряд переливается за экран, а название сайта ломается на две строки. */
+  /* На планшете оставляем шапку в одну строку, чтобы над баннером поместились обе кнопки. */
+  .right { margin-left: auto; }
   .topbar-external {
     display: flex;
-    flex: 1 0 100%;
     align-items: center;
     gap: 10px;
-    margin-top: 14px;
-    padding: 11px 16px;
+    margin-left: 10px;
+    padding: 8px 14px;
     background: var(--card);
     border: 1px solid var(--line-strong);
     border-radius: 999px;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 500;
     color: var(--ink);
     transition: border-color var(--t-fast), color var(--t-fast);
@@ -240,12 +240,14 @@ h2.section-title { font-family: var(--font-display); font-size: var(--fs-h2); le
   .topbar-external .arr { margin-left: auto; color: var(--ink-faint); }
   .topbar-external:hover { border-color: var(--ink); }
   .services, .work-grid, .process { grid-template-columns: 1fr 1fr; }
+  .services > .svc:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .stats { grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .client-grid { grid-template-columns: repeat(3, 1fr); }
   .client { border-bottom: 1px solid var(--line); }
   .client:nth-child(3n) { border-right: 0; }
   .client:nth-last-child(-n+1) { border-bottom: 0; }
   .about-grid { grid-template-columns: 1fr; gap: 32px; }
+  .about-photo { aspect-ratio: auto; gap: clamp(48px, 10vw, 96px); }
   .about-list { grid-template-columns: 1fr; }
   .compare-head { display: none; }
   .compare-card { background: transparent; border: 0; box-shadow: none; border-radius: 0; overflow: visible; margin-top: 24px; }
@@ -278,6 +280,12 @@ h2.section-title { font-family: var(--font-display); font-size: var(--fs-h2); le
   .compare-row .col-yes::before { color: var(--brand-strong); }
   .compare-row .col-yes .mark.yes { background: #fff; }
   .contact-card { grid-template-columns: 1fr; padding: 36px; }
+}
+@media (max-width: 599px) {
+  .topbar-external { flex: 1 0 100%; margin: 14px 0 0; padding: 11px 16px; font-size: 14px; }
+}
+@media (min-width: 600px) and (max-width: 980px) and (max-height: 800px) {
+  .topbar { padding-block: 12px; }
 }
 /* Самые узкие экраны (320–380px). Три отдельные находки, каждая замерена в браузере:
    шапка разъезжалась на три этажа (бренд, кнопки, ссылка на курсы) — при 320px ряду
@@ -485,8 +493,13 @@ h2.section-title { font-family: var(--font-display); font-size: var(--fs-h2); le
 }
 .cookie-settings-link:hover { text-decoration-color: var(--ink); }
 
-@media (min-width: 900px) and (max-height: 720px) {
+@media (min-width: 721px) and (max-height: 720px) {
   .cookie-banner-inner { padding-block: 12px; }
+}
+
+/* На невысоком планшете оставляем больше ширины для текста баннера. */
+@media (min-width: 721px) and (max-width: 980px) and (max-height: 720px) {
+  .cookie-banner-actions { flex-direction: column; align-items: stretch; }
 }
 
 @media (max-width: 720px) {
