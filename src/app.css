@@ -87,7 +87,7 @@ a { color: inherit; text-decoration: none; }
 .hero { padding: 70px 0 90px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 24px; }
 .eyebrow .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18); }
-.display { font-family: var(--font-display); font-size: var(--fs-display); line-height: 1.02; letter-spacing: -0.025em; font-weight: 700; margin: 0; color: var(--ink); max-width: 14ch; }
+.display { font-family: var(--font-display); font-size: var(--fs-display); line-height: 1.02; letter-spacing: -0.025em; font-weight: 700; margin: 0; color: var(--ink); max-width: 14ch; text-wrap: balance; }
 .display .accent { color: var(--brand); }
 /* Keep the two hyphenated Russian words on separate, unbroken lines. */
 @media (max-width: 400px) {
@@ -95,6 +95,14 @@ a { color: inherit; text-decoration: none; }
 }
 .lead { margin: 24px 0 0; max-width: 620px; font-size: var(--fs-lead); line-height: 1.5; color: var(--ink-soft); }
 .cta-row { margin-top: 36px; display: flex; gap: 10px; flex-wrap: wrap; }
+/* Leave room for the consent banner without moving the buttons when it appears. */
+@media (min-width: 900px) and (max-height: 1040px) {
+  .hero { padding-top: clamp(16px, 15vh - 75px, 70px); }
+  .eyebrow { margin-bottom: min(2.4vh, 24px); }
+  .display { max-width: 16em; font-size: clamp(2.75rem, 8vh, var(--fs-display)); }
+  .lead { max-width: 760px; margin-top: min(2.4vh, 24px); }
+  .cta-row { margin-top: min(3vh, 36px); }
+}
 .btn { font-family: var(--font-body); font-weight: 500; font-size: 14.5px; cursor: pointer; transition: all var(--t-fast); display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 12px 18px; }
 .btn-primary { background: var(--ink); color: var(--bg); border: 1px solid var(--ink); }
 .btn-primary:hover { background: var(--brand); border-color: var(--brand); }
@@ -476,6 +484,10 @@ h2.section-title { font-family: var(--font-display); font-size: var(--fs-h2); le
   text-underline-offset: 3px;
 }
 .cookie-settings-link:hover { text-decoration-color: var(--ink); }
+
+@media (min-width: 900px) and (max-height: 720px) {
+  .cookie-banner-inner { padding-block: 12px; }
+}
 
 @media (max-width: 720px) {
   .cookie-banner { padding: 8px; }
