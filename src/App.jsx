@@ -114,7 +114,7 @@ function SiteContent({ initialLang }) {
           <button className="lang-btn" onClick={() => setLang(lang === 'en' ? 'ru' : 'en')}>
             {lang === 'en' ? 'EN / RU' : 'RU / EN'}
           </button>
-          <a className="topbar-cta" href="#contact">{lang === 'en' ? 'Write me' : 'Написать'}</a>
+          <a className="topbar-cta" href="#contact">{t.cta_primary}</a>
         </div>
         {externalNav.map((item, i) => (
           <a className="topbar-external" href={item.href} key={i} target="_blank">
@@ -131,7 +131,7 @@ function SiteContent({ initialLang }) {
         </h1>
         <p className="lead">{t.lead}</p>
         <div className="cta-row">
-          <a className="btn btn-primary" href="#contact">{t.cta_primary}</a>
+          <a className="btn btn-primary" href="#contact">{t.cta_primary} →</a>
           <a className="btn btn-ghost" href="#work">{t.cta_ghost}</a>
         </div>
         <div className="stats">
@@ -286,7 +286,7 @@ function SiteContent({ initialLang }) {
               <p className="sub">{t.contactSub}</p>
             </div>
             <div className="actions">
-              <a className="btn-on-dark" href={`mailto:${t.contactPrimary}?subject=Project%20inquiry`}>
+              <a className="btn-on-dark" href={`mailto:${t.contactPrimary}?subject=${encodeURIComponent(t.contactSubject)}`}>
                 <span>{t.contactPrimary}</span><span className="arr">→</span>
               </a>
               {SOCIAL.slice(1).map((s, i) => (
@@ -325,7 +325,7 @@ function SiteContent({ initialLang }) {
         </div>
         <div className="links">
           {SOCIAL.map((s, i) => (
-            <a key={i} href={s.href} target="_blank">{s.k}</a>
+            <a key={i} href={s.href} target="_blank">{s.k === 'Email' ? t.emailLabel : s.k}</a>
           ))}
         </div>
       </footer>
